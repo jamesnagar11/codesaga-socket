@@ -41,6 +41,9 @@ const client = (0, redis_1.createClient)({
 app.get('/', (req, res) => {
     res.send("Hello there");
 });
+app.get('/health', (req, res) => {
+    res.send("Healthy");
+});
 client.on('error', (err) => {
     console.error('Redis Client Error:', err);
 });
